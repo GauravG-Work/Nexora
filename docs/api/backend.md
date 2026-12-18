@@ -17,6 +17,7 @@ Each service exposes its OpenAPI description at the authenticated `/v3/api-docs`
 | GET | /api/v1/incidents/{id}/evidence | All roles |
 | GET | /api/v1/incidents/{id}/recommendations | All roles |
 | GET, POST | /api/v1/detection-rules | All roles for GET, operator or admin for POST |
+| POST | /api/v1/telemetry | Operator or admin, Kafka enabled |
 
 Incident listing accepts zero-based `page`, `size` from 1 to 100 and an optional status. Incident creation requires a UUID `Idempotency-Key` header. Reusing a key with different content returns 409. Investigation requests create or reuse a pending record. The investigation worker arrives in Phase 6.
 

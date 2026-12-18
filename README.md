@@ -35,6 +35,8 @@ Phase 2 provides PostgreSQL migrations. With Docker running, verify them with `p
 
 Phase 3 provides the Spring Boot backend. Package it with `mvn -f backend/pom.xml package` and run `python -m unittest discover -s tests/backend -v` with Docker running. See [backend API documentation](docs/api/backend.md) for configuration and endpoints.
 
+Phase 4 adds the [Kafka event pipeline](docs/kafka.md). Verify it with `python -m unittest discover -s tests/pipeline -v` after packaging the backend.
+
 ## Repository
 
 | Path | Purpose |

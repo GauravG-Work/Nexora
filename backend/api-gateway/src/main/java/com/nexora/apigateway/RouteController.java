@@ -21,11 +21,11 @@ public class RouteController {
         factory.setReadTimeout(Duration.ofSeconds(15));
         client=RestClient.builder().requestFactory(factory).build();
     }
-    @RequestMapping(value={"/api/v1/incidents","/api/v1/incidents/**","/api/v1/services","/api/v1/detection-rules","/api/v1/remediations/**"})
+    @RequestMapping(value={"/api/v1/incidents","/api/v1/incidents/**","/api/v1/services","/api/v1/detection-rules","/api/v1/telemetry","/api/v1/remediations/**"})
     public ResponseEntity<byte[]> route(HttpServletRequest request, @RequestBody(required=false) byte[] body) {
         String path=request.getRequestURI();
         String base=path.endsWith("/recommendations") || path.startsWith("/api/v1/remediations/") ? remediation :
-                    path.equals("/api/v1/detection-rules") ? monitoring : incidents;
+                    (path.equals("/api/v1/detection-rules") || path.equals("/api/v1/telemetry")) ? monitoring : incidents;
         String url=base+path+(request.getQueryString()==null ? "" : "?"+request.getQueryString());
         var spec=client.method(HttpMethod.valueOf(request.getMethod())).uri(url)
             .headers(h -> {

@@ -11,3 +11,7 @@ Use versioned Flyway SQL migrations with separate PostgreSQL schemas and pgvecto
 ## 2026-12-18 — Backend security
 
 Validate signed JWTs at the gateway and each service, requiring an issuer, subject, expiry and an allowlisted role. Local signing secrets are supplied through environment variables. The gateway forwards only selected request headers.
+
+## 2026-12-18 — Event delivery
+
+Use a PostgreSQL outbox for detected incidents and idempotent consumers. Delivery is at least once. Bound retries and route failed messages to dead-letter topics.

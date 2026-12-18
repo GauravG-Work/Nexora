@@ -42,7 +42,16 @@ Acceptance is recorded only after verification. Dates use the local development 
 
 ## Phase 4 — Kafka integration and event processing
 
-**Status** NOT STARTED
+**Status** COMPLETED  
+**Completed** 2026-12-18
+
+- Features Versioned event contracts, authenticated ingestion, rule evaluation, transactional outbox, deduplication, bounded retries and dead letters.
+- Files backend/ Kafka components, tests/pipeline/, docs/kafka.md, API documentation.
+- Tests `mvn -f backend/pom.xml package` and `python -m unittest discover -s tests/pipeline -v`.
+- Results Backend tests passed. Two broker integration tests passed for detection, duplicate delivery and malformed-event dead lettering.
+- Benchmarks Not applicable.
+- Limitations The detector evaluates individual samples. Production broker security and replication remain deployment work.
+- Acceptance [x] Kafka integration [x] Retry and dead-letter test [x] Duplicate test [x] Documentation.
 
 ## Phase 5 — Observability
 

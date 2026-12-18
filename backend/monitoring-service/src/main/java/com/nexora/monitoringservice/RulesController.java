@@ -4,6 +4,9 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
+import java.util.UUID;
 import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -15,7 +18,8 @@ import org.springframework.web.bind.annotation.*;
 public class RulesController {
     private final JdbcTemplate db;
     public RulesController(JdbcTemplate db) { this.db=db; }
-    public record RuleInput(@NotBlank @Size(max=120) String name, @NotNull Map<String,Object> configuration, boolean enabled) {}
+    public record RuleConfiguration(@NotNull UUID serviceId, @NotNull @DecimalMin("0.0") @DecimalMax("1.0") Double errorRateThreshold) {}
+    public record RuleInput(@NotBlank @Size(max=120) String name, @NotNull @Valid RuleConfiguration configuration, boolean enabled) {}
     @GetMapping
     @PreAuthorize("hasAnyRole('VIEWER','OPERATOR','APPROVER','ADMIN')")
     public List<Map<String,Object>> list() {

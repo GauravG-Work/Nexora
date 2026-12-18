@@ -1,6 +1,21 @@
 spring:
   application:
     name: monitoring-service
+  kafka:
+    bootstrap-servers: ${NEXORA_KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        max.block.ms: 3000
+        request.timeout.ms: 3000
+        delivery.timeout.ms: 6000
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 10
   datasource:
     url: ${NEXORA_DB_URL:jdbc:postgresql://localhost:5432/nexora}
     username: ${NEXORA_DB_USER:nexora}
@@ -12,6 +27,8 @@ spring:
 server:
   port: ${PORT:8082}
 nexora:
+  kafka:
+    enabled: ${NEXORA_KAFKA_ENABLED:false}
   jwt:
     secret: ${NEXORA_JWT_SECRET}
     issuer: ${NEXORA_JWT_ISSUER:nexora-local}

@@ -109,7 +109,8 @@ class IncidentApiTests(unittest.TestCase):
         req = urllib.request.Request(self.url + path, data=body, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=10) as response:
-                return response.status, json.load(response)
+                payload = response.read()
+                return response.status, json.loads(payload) if payload else None
         except urllib.error.HTTPError as error:
             return error.code, None
 
