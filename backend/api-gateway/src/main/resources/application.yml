@@ -24,11 +24,22 @@ nexora:
   jwt:
     secret: ${NEXORA_JWT_SECRET}
     issuer: ${NEXORA_JWT_ISSUER:nexora-local}
+logging:
+  structured:
+    format:
+      console: logstash
+      file: logstash
 management:
+  tracing:
+    sampling:
+      probability: 0.1
+  otlp:
+    tracing:
+      endpoint: ${NEXORA_OTLP_TRACES:http://localhost:4318/v1/traces}
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
   endpoint:
     health:
       probes:

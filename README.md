@@ -37,6 +37,8 @@ Phase 3 provides the Spring Boot backend. Package it with `mvn -f backend/pom.xm
 
 Phase 4 adds the [Kafka event pipeline](docs/kafka.md). Verify it with `python -m unittest discover -s tests/pipeline -v` after packaging the backend.
 
+Phase 5 adds [observability configuration](docs/observability.md). Verify it with `python -m unittest discover -s tests/observability -v` while Docker is running.
+
 ## Repository
 
 | Path | Purpose |

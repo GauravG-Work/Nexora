@@ -138,6 +138,11 @@ class IncidentApiTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/api/v1/incidents?size=999", "VIEWER")[0], 400)
         self.assertEqual(self.request("GET", "/api/v1/incidents/" + str(uuid.uuid4()), "VIEWER")[0], 404)
 
+    def test_prometheus_metrics_are_exposed(self):
+        with urllib.request.urlopen(self.url + "/actuator/prometheus", timeout=10) as response:
+            metrics = response.read().decode()
+        self.assertIn("jvm_memory_used_bytes", metrics)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,3 +15,7 @@ Validate signed JWTs at the gateway and each service, requiring an issuer, subje
 ## 2026-12-18 — Event delivery
 
 Use a PostgreSQL outbox for detected incidents and idempotent consumers. Delivery is at least once. Bound retries and route failed messages to dead-letter topics.
+
+## 2026-12-18 — Local telemetry
+
+Use Micrometer and OpenTelemetry for Spring instrumentation. Collect structured files and OTLP telemetry with the collector. Keep local telemetry endpoints on an isolated network.

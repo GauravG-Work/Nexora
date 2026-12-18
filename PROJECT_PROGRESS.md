@@ -55,7 +55,16 @@ Acceptance is recorded only after verification. Dates use the local development 
 
 ## Phase 5 — Observability
 
-**Status** NOT STARTED
+**Status** COMPLETED  
+**Completed** 2026-12-18
+
+- Features Spring metrics, structured logs and tracing, Prometheus rules, Loki, Tempo, collector pipelines and Grafana provisioning.
+- Files monitoring/, backend instrumentation, tests/observability/, docs/observability.md.
+- Tests Backend package and unit tests, `python -m unittest discover -s tests/observability -v`.
+- Results Three observability integration tests passed, including OTLP logs and traces, file logs, scraping and dashboard provisioning.
+- Benchmarks Not applicable.
+- Limitations Local telemetry endpoints require network isolation. File logs can be reread after collector restart.
+- Acceptance [x] Metrics [x] Logs [x] Traces [x] Dashboards [x] Integration tests [x] Documentation.
 
 ## Phase 6 — AI investigation
 
