@@ -1,0 +1,59 @@
+# Project progress
+
+Acceptance is recorded only after verification. Dates use the local development date.
+
+## Phase 1 — Architecture and repository setup
+
+**Status** COMPLETED  
+**Completed** 2026-12-18
+
+- Features Architecture, service boundaries, security guidance, roadmap and repository checks.
+- Files README.md, ARCHITECTURE.md, CONTRIBUTING.md, SECURITY.md, docs/, service directory READMEs, scripts/dev-env.ps1, tests/architecture/.
+- Tests `python -m unittest discover -s tests/architecture -v` passed 2 tests on Python 3.12.10.
+- Benchmarks Not applicable.
+- Limitations Runtime services and deployment are scheduled for later phases.
+- Acceptance [x] Architecture and layout [x] Repository checks [x] Documentation [x] Limitations recorded.
+
+## Phase 2 — Database design and migrations
+
+**Status** IN PROGRESS
+
+## Phase 3 — Backend services and REST APIs
+
+**Status** NOT STARTED
+
+## Phase 4 — Kafka integration and event processing
+
+**Status** NOT STARTED
+
+## Phase 5 — Observability
+
+**Status** NOT STARTED
+
+## Phase 6 — AI investigation
+
+**Status** NOT STARTED
+
+## Phase 7 — Remediation and approval
+
+**Status** NOT STARTED
+
+## Phase 8 — Frontend
+
+**Status** NOT STARTED
+
+## Phase 9 — Docker Compose and local environment
+
+**Status** NOT STARTED
+
+## Phase 10 — Kubernetes, infrastructure and CI/CD
+
+**Status** NOT STARTED
+
+## Phase 11 — Testing and agent evaluation
+
+**Status** NOT STARTED
+
+## Phase 12 — Release readiness
+
+**Status** NOT STARTED
