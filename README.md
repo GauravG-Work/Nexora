@@ -31,6 +31,8 @@ python -m unittest discover -s tests/architecture -v
 
 This checks the repository structure and documentation links. There is no application server to start in Phase 1.
 
+Phase 2 provides PostgreSQL migrations. With Docker running, verify them with `python -m unittest discover -s tests/database -v`. See [the resource budget](docs/resource-budget.md) before starting services.
+
 ## Repository
 
 | Path | Purpose |

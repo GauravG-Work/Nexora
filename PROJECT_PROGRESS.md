@@ -16,7 +16,16 @@ Acceptance is recorded only after verification. Dates use the local development 
 
 ## Phase 2 — Database design and migrations
 
-**Status** IN PROGRESS
+**Status** COMPLETED  
+**Completed** 2026-12-18
+
+- Features Versioned PostgreSQL migrations for identity, incidents, evidence, knowledge, monitoring and remediation.
+- Files backend/database/migrations/, backend/database/README.md, tests/database/, docs/resource-budget.md.
+- Tests `python -m unittest discover -s tests/database -v` ran against PostgreSQL 16 with pgvector and Flyway.
+- Results 5 tests passed, including repeat migration, constraints, vector support and idempotency.
+- Benchmarks Not applicable.
+- Limitations Database roles, audit hash generation and service integration are implemented in later phases.
+- Acceptance [x] Versioned migrations [x] Integration tests [x] Regression checks [x] Documentation [x] Memory-limited test containers.
 
 ## Phase 3 — Backend services and REST APIs
 
