@@ -29,7 +29,16 @@ Acceptance is recorded only after verification. Dates use the local development 
 
 ## Phase 3 — Backend services and REST APIs
 
-**Status** NOT STARTED
+**Status** COMPLETED  
+**Completed** 2026-12-18
+
+- Features Spring Boot gateway, incident lifecycle and idempotency, monitoring rule API, remediation reads, JWT validation and role checks, OpenAPI descriptions.
+- Files backend/ Maven modules, database migration V5, tests/backend/, docs/api/backend.md, memory guard scripts.
+- Tests `mvn -f backend/pom.xml package`, `python -m unittest discover -s tests/backend -v`, database and architecture suites.
+- Results Backend unit tests passed, 2 API integration tests, 5 database tests and 2 architecture tests passed.
+- Benchmarks Not applicable.
+- Limitations Investigation requests are queued until Phase 6. Remediation writes are deferred to Phase 7. JWT issuance requires an external issuer.
+- Acceptance [x] Services compile and package [x] Authentication and role tests [x] PostgreSQL API integration [x] Regression tests [x] API documentation [x] Memory guard smoke test.
 
 ## Phase 4 — Kafka integration and event processing
 

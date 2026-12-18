@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: incident-service
+  datasource:
+    url: ${NEXORA_DB_URL:jdbc:postgresql://localhost:5432/nexora}
+    username: ${NEXORA_DB_USER:nexora}
+    password: ${NEXORA_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 0
+      connection-timeout: 5000
+server:
+  port: ${PORT:8081}
+nexora:
+  jwt:
+    secret: ${NEXORA_JWT_SECRET}
+    issuer: ${NEXORA_JWT_ISSUER:nexora-local}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+

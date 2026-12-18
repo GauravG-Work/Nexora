@@ -61,7 +61,7 @@ class MigrationTests(unittest.TestCase):
 
     def test_migrations_are_idempotent(self):
         result = self.sql("SELECT count(*) FROM public.flyway_schema_history WHERE success")
-        self.assertEqual(result.stdout.strip(), "4")
+        self.assertEqual(result.stdout.strip(), str(len(list(MIGRATIONS.glob("V*__*.sql")))))
         self.assertIn("up to date", self.migration_runs[1].lower())
 
     def test_vector_and_schemas(self):

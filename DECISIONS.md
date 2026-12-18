@@ -7,3 +7,7 @@ Use independently deployable gateway, incident, monitoring, AI and remediation s
 ## 2026-12-18 — Database and resource limits
 
 Use versioned Flyway SQL migrations with separate PostgreSQL schemas and pgvector dimension 384. Cross-service references are validated through APIs. Local containers use hard memory limits and a combined budget, as described in [the resource budget](docs/resource-budget.md).
+
+## 2026-12-18 — Backend security
+
+Validate signed JWTs at the gateway and each service, requiring an issuer, subject, expiry and an allowlisted role. Local signing secrets are supplied through environment variables. The gateway forwards only selected request headers.

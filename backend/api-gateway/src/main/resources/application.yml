@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: api-gateway
+server:
+  port: ${PORT:8080}
+nexora:
+  jwt:
+    secret: ${NEXORA_JWT_SECRET}
+    issuer: ${NEXORA_JWT_ISSUER:nexora-local}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+

@@ -33,6 +33,8 @@ This checks the repository structure and documentation links. There is no applic
 
 Phase 2 provides PostgreSQL migrations. With Docker running, verify them with `python -m unittest discover -s tests/database -v`. See [the resource budget](docs/resource-budget.md) before starting services.
 
+Phase 3 provides the Spring Boot backend. Package it with `mvn -f backend/pom.xml package` and run `python -m unittest discover -s tests/backend -v` with Docker running. See [backend API documentation](docs/api/backend.md) for configuration and endpoints.
+
 ## Repository
 
 | Path | Purpose |
